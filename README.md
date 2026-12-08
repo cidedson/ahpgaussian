@@ -96,6 +96,27 @@ plot(cp)
 ```
 ![](man/figures/ahpgaussian-1.png)
 
+## Quick results
+
+``` r
+ahp_weights(cp)   # criteria weights, most important first
+ahp_ranking(cp)   # alternatives with score and rank
+plot(cp, type = "weights")
+```
+
+## Interactive app
+
+Run the method without writing code: load an example, upload a CSV or start
+from scratch, edit the matrix, tick the criteria to minimize and see weights,
+ranking and charts update instantly. The app also shows the R code that
+reproduces the result.
+
+``` r
+install.packages(c("shiny", "bslib", "DT"))
+ahp_app()
+ahp_app(warships)
+```
+
 ## References
 
 dos Santos, M, Costa, I. P. de A., & Gomes, C. F. S. (2021) Multicriteria decision-making in the selection of warships: a new approach to the ahp method. International Journal of the Analytic Hierarchy Process, 13(1). <https://doi.org/10.13033/ijahp.v13i1.833>
