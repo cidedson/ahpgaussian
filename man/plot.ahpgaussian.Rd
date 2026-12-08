@@ -4,10 +4,13 @@
 \alias{plot.ahpgaussian}
 \title{Plot for ahpgaussian objects}
 \usage{
-\method{plot}{ahpgaussian}(x, ...)
+\method{plot}{ahpgaussian}(x, type = c("ranking", "weights"), ...)
 }
 \arguments{
 \item{x}{Object of class \code{ahpgaussian}.}
+
+\item{type}{What to plot: \code{"ranking"} (default) for the alternatives'
+scores, or \code{"weights"} for the Gaussian weight of each criterion.}
 
 \item{...}{Additional arguments passed to ggplot2::geom_col.}
 }
@@ -15,9 +18,11 @@
 A ggplot2 object.
 }
 \description{
-Create a bar plot with the scores and ranks from an AHP
-Gaussian analysis. Bars are ordered from best to worst alternative.
+Create a bar plot with the final scores and ranks of the
+alternatives (ordered from best to worst) or with the criteria weights.
 }
 \examples{
-plot(ahpgaussian(cellphones))
+cp <- ahpgaussian(cellphones)
+plot(cp)
+plot(cp, type = "weights")
 }

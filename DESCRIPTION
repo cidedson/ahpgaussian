@@ -26,7 +26,7 @@ Imports:
     magrittr
 Description: Implements the Analytic Hierarchy Process (AHP) method using Gaussian normalization (AHPGaussian) 
     to derive the relative weights of the criteria and alternatives. It also includes functions for visualizing 
-    the results and generating graphical outputs. Method as described in: 
+    the results and an interactive 'shiny' app to run the method without code. Method as described in: 
     dos Santos, Marcos (2021) <doi:10.13033/ijahp.v13i1.833>.
 License: MIT + file LICENSE
 Encoding: UTF-8
@@ -34,6 +34,9 @@ LazyData: true
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 Suggests: 
+    bslib,
+    DT,
+    shiny,
     spelling,
     testthat (>= 3.0.0)
 Language: en-US

@@ -10,6 +10,8 @@
   * Dataset docs moved to roxygen; min_max now correctly described
   * Tests for published results and input validation; GitHub Actions check
   * Removed R/.Rhistory and site files from the package build
+  * New ahp_app(): interactive Shiny app (shiny, bslib and DT in Suggests)
+  * New ahp_weights() and ahp_ranking() helpers; plot(type = "weights")
 
 2025-09-15  vs. 0.1.3 - Cid Edson Povoas  <cidedson@gmail.com>
   * Improved documentation (README rewritten in English, more professional style)
