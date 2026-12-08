@@ -30,6 +30,7 @@ plot.ahpgaussian <- function(x, type = c("ranking", "weights"), ...) {
         ggplot2::geom_col(show.legend = FALSE, ...) +
         ggplot2::geom_text(ggplot2::aes(label = label), vjust = -0.5) +
         ggplot2::scale_fill_viridis_d() +
+        ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, 0.12))) +
         ggplot2::labs(x = "Criterion", y = "Weight (factor)") +
         ggplot2::theme_minimal()
     )
@@ -47,6 +48,7 @@ plot.ahpgaussian <- function(x, type = c("ranking", "weights"), ...) {
     ggplot2::geom_col(show.legend = FALSE, ...) +
     ggplot2::geom_text(ggplot2::aes(label = rank), vjust = -0.5) +
     ggplot2::scale_fill_viridis_d() +
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, 0.12))) +
     ggplot2::labs(x = "Alternative", y = "Score (punctuation)") +
     ggplot2::theme_minimal()
 }

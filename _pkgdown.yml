@@ -1,0 +1,32 @@
+url: https://cidedson.github.io/ahpgaussian/
+
+template:
+  bootstrap: 5
+
+reference:
+  - title: Run the method
+    contents:
+      - ahpgaussian
+      - ahpgaussian.default
+      - ahp_results
+  - title: Show results
+    contents:
+      - print.ahpgaussian
+      - summary.ahpgaussian
+      - print.summary.ahpgaussian
+      - plot.ahpgaussian
+  - title: Interactive app
+    contents:
+      - ahp_app
+  - title: Example data
+    contents:
+      - cellphones
+      - warships
+  - title: internal
+    contents:
+      - "%>%"
+
+articles:
+  - title: Get started
+    contents:
+      - AHPGaussian

@@ -7,3 +7,6 @@
 ^LICENSE\.md$
 ^\.github$
 ^README\.Rmd$
+^vignettes/.*\.html$
+^pkgdown$
+^vignettes/.*_files$
