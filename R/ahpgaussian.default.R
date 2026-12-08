@@ -1,14 +1,26 @@
 #' @title Default method for ahpgaussian
 #' @description Apply the AHP-Gaussian method to a data frame.
 #'
-#' @param x A data frame with criteria, alternatives and a column `min_max`.
+#' @param x A data frame (decision matrix). The first column holds the
+#'   criteria names, the following numeric columns hold the alternatives and
+#'   a column named `min_max` (or, if absent, the last column) says whether
+#'   each criterion should be maximized (`"max"`, benefit) or minimized
+#'   (`"min"`, cost). Values must be non-negative, without `NA`, and criteria
+#'   marked `"min"` cannot contain zeros.
 #'
-#' @return An object of class `ahpgaussian`.
+#' @return An object of class `ahpgaussian`, a list with:
+#'   * `table1`: long table with the normalized values by criterion;
+#'   * `table2`: Gaussian weight (`factor`) of each criterion;
+#'   * `table3`: final score (`punctuation`) and `rank` of each alternative.
+#' @examples
+#' cp <- ahpgaussian(cellphones)
+#' cp
+#' cp$table3
 #' @export
 #' @importFrom dplyr mutate group_by summarise ungroup if_else arrange
 #' @importFrom tidyr pivot_longer pivot_wider
 ahpgaussian.default <- function(x) {
-  stopifnot(is.data.frame(x))
+  x <- validate_decision_matrix(x)
 
   # Reshape data
   x2 <- x %>%
@@ -18,7 +30,7 @@ ahpgaussian.default <- function(x) {
       values_to = "value"
     ) %>%
     dplyr::mutate(
-      value = if_else(.data$min_max == "min", 1 / value, value)
+      value = dplyr::if_else(.data$min_max == "min", 1 / value, value)
     ) %>%
     dplyr::group_by(criteria) %>%
     dplyr::mutate(

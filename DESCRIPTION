@@ -1,8 +1,8 @@
 Package: AHPGaussian
 Type: Package
 Title: New Multicriteria Method: AHPGaussian
-Version: 0.1.3
-Date: 2025-09-15
+Version: 0.1.3.9000
+Date: 2026-12-08
 Authors@R: c(
     person(given = "Cid Edson",
            family = "Povoas",
