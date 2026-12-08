@@ -1,4 +1,5 @@
-# Builds the pkgdown site and publishes it to the gh-pages branch.
+# Builds the pkgdown site and publishes it to the gh-pages branch and to
+# docs/ on main (GitHub Pages serves main/docs). docs/ is in .Rbuildignore.
 # Based on https://github.com/r-lib/actions/tree/v2/examples
 on:
   push:
@@ -44,3 +45,13 @@ jobs:
           clean: false
           branch: gh-pages
           folder: docs
+
+      - name: Deploy to docs/ on main
+        if: github.event_name == 'push'
+        uses: JamesIves/github-pages-deploy-action@v4.5.0
+        with:
+          clean: true
+          branch: ${{ github.ref_name }}
+          folder: docs
+          target-folder: docs
+          commit-message: "Update pkgdown site in docs/ [skip ci]"
