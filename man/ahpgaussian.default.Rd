@@ -7,11 +7,26 @@
 \method{ahpgaussian}{default}(x)
 }
 \arguments{
-\item{x}{A data frame with criteria, alternatives and a column \code{min_max}.}
+\item{x}{A data frame (decision matrix). The first column holds the
+criteria names, the following numeric columns hold the alternatives and
+a column named \code{min_max} (or, if absent, the last column) says whether
+each criterion should be maximized (\code{"max"}, benefit) or minimized
+(\code{"min"}, cost). Values must be non-negative, without \code{NA}, and criteria
+marked \code{"min"} cannot contain zeros.}
 }
 \value{
-An object of class \code{ahpgaussian}.
+An object of class \code{ahpgaussian}, a list with:
+\itemize{
+\item \code{table1}: long table with the normalized values by criterion;
+\item \code{table2}: Gaussian weight (\code{factor}) of each criterion;
+\item \code{table3}: final score (\code{punctuation}) and \code{rank} of each alternative.
+}
 }
 \description{
 Apply the AHP-Gaussian method to a data frame.
+}
+\examples{
+cp <- ahpgaussian(cellphones)
+cp
+cp$table3
 }

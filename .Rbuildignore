@@ -1,2 +1,9 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^docs$
+^_pkgdown\.yml$
+^cran-comments\.md$
+^CRAN-SUBMISSION$
+^LICENSE\.md$
+^\.github$
+^README\.Rmd$

@@ -3,6 +3,7 @@
 <!-- badges: start -->
 
 [![CRAN status](https://www.r-pkg.org/badges/version/AHPGaussian)](https://CRAN.R-project.org/package=AHPGaussian)
+[![R-CMD-check](https://github.com/cidedson/ahpgaussian/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/cidedson/ahpgaussian/actions/workflows/R-CMD-check.yaml)
 
 <!-- badges: end -->
 
@@ -10,11 +11,15 @@ The AHPGaussian package provides functions for performing the Analytic Hierarchy
 
 ## Installation
 
-You can install the development version of ahpgaussian from [GitHub](https://github.com/) with:
+Install the released version from CRAN:
 
 ``` r
-# install.packages("AHPGaussian")
-# or
+install.packages("AHPGaussian")
+```
+
+Or the development version from GitHub:
+
+``` r
 # install.packages("devtools")
 devtools::install_github("cidedson/ahpgaussian")
 ```

@@ -1,3 +1,16 @@
+2026-12-08  vs. 0.1.3.9000 (development) - Cid Edson Povoas
+  * Input validation: clear errors for invalid min_max values, NA, negative
+    or non-numeric values, zeros in "min" criteria and duplicated criteria
+    (these used to run silently and return a wrong ranking)
+  * min_max is matched case-insensitively and found by name; the criteria
+    column no longer needs to be called "criteria"
+  * New print.ahpgaussian method (weights and ranking)
+  * plot.ahpgaussian: bars ordered by rank, viridis palette (works with more
+    than 12 alternatives), no redundant legend
+  * Dataset docs moved to roxygen; min_max now correctly described
+  * Tests for published results and input validation; GitHub Actions check
+  * Removed R/.Rhistory and site files from the package build
+
 2025-09-15  vs. 0.1.3 - Cid Edson Povoas  <cidedson@gmail.com>
   * Improved documentation (README rewritten in English, more professional style)
   * Fixed S3 generic/method consistency for ahpgaussian/ahpgaussian.default
