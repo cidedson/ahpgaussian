@@ -1,0 +1,23 @@
+bibentry(
+  bibtype = "Article",
+  header = "To cite the AHP Gaussian method, please use:",
+  title = "Multicriteria decision-making in the selection of warships: a new approach to the AHP method",
+  author = c(person("Marcos", "dos Santos"),
+             person(c("I.", "P.", "de", "A."), "Costa"),
+             person(c("C.", "F.", "S."), "Gomes")),
+  journal = "International Journal of the Analytic Hierarchy Process",
+  year = "2021",
+  volume = "13",
+  number = "1",
+  doi = "10.13033/ijahp.v13i1.833"
+)
+
+bibentry(
+  bibtype = "Manual",
+  header = "To cite the AHPGaussian R package, please use:",
+  title = "AHPGaussian: New Multicriteria Method: AHPGaussian",
+  author = c(person("Cid Edson", "Povoas"), person("Marcos", "dos Santos")),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  url = "https://cidedson.github.io/ahpgaussian/"
+)

@@ -1,0 +1,151 @@
+---
+title: "Getting started with AHPGaussian"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with AHPGaussian}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 6, fig.height = 3.5)
+```
+
+```{r setup}
+library(AHPGaussian)
+```
+
+## The idea in one paragraph
+
+The classic Analytic Hierarchy Process (AHP) asks a decision maker to compare
+every pair of criteria to get their weights. The AHP Gaussian method, proposed
+by dos Santos, Costa and Gomes (2021), skips those pairwise comparisons: the
+weight of each criterion comes from the data itself. A criterion whose values
+vary a lot between the alternatives helps to tell them apart, so it gets more
+weight; a criterion where all alternatives are almost equal gets little
+weight. The spread is measured by the Gaussian factor, the ratio between the
+standard deviation and the mean of the normalized values (the coefficient of
+variation).
+
+## 1. The decision matrix
+
+The input is a data frame with one row per criterion:
+
+* the first column holds the criteria names;
+* each of the next columns is an alternative, with numeric values;
+* a `min_max` column says whether the criterion is a benefit (`"max"`, the
+  higher the better) or a cost (`"min"`, the lower the better).
+
+```{r}
+cellphones
+```
+
+Here, price and weight are costs (`"min"`); camera, storage and battery life
+are benefits (`"max"`).
+
+You can build your own matrix in the same way:
+
+```{r}
+suppliers <- data.frame(
+  criteria  = c("Price", "Quality", "Delivery days"),
+  A         = c(100, 7, 10),
+  B         = c(120, 9, 5),
+  C         = c(90, 6, 12),
+  min_max   = c("min", "max", "min")
+)
+```
+
+## 2. Run the method
+
+```{r}
+cp <- ahpgaussian(cellphones)
+cp
+```
+
+The two results you will use most:
+
+```{r}
+ahp_weights(cp)
+ahp_ranking(cp)
+```
+
+```{r}
+plot(cp)
+plot(cp, type = "weights")
+```
+
+## 3. What happens inside
+
+The calculation has five steps, all visible in the object returned by
+`ahpgaussian()`:
+
+1. **Costs become benefits.** Values of `"min"` criteria are replaced by
+   their reciprocal (`1 / x`), so that higher is always better.
+2. **Normalization.** Each criterion is divided by its sum, so the values of
+   the alternatives add up to 1 within each criterion.
+3. **Gaussian factor.** For each criterion, the factor is
+   `sd(normalized) / mean(normalized)`.
+4. **Weights.** The factors are divided by their sum, so the weights add up
+   to 1.
+5. **Score.** The score of each alternative is the weighted sum of its
+   normalized values. The highest score ranks first.
+
+`table1` holds the long table with every intermediate value:
+
+```{r}
+head(as.data.frame(cp$table1), 6)
+```
+
+In `cellphones`, price varies the most between the phones (from 1,500 to
+5,000), so it gets the largest weight. Weight varies the least (94 to 120
+grams), so it matters least.
+
+## 4. A real case: warships
+
+The `warships` data reproduces the case study of dos Santos et al. (2021),
+the choice of a new corvette for the Brazilian Navy.
+
+```{r}
+ws <- ahpgaussian(warships)
+ahp_weights(ws)
+ahp_ranking(ws)
+plot(ws)
+```
+
+## 5. Input checks
+
+`ahpgaussian()` stops with a clear message when the matrix cannot give a
+reliable result, instead of returning a wrong ranking:
+
+```{r, error = TRUE}
+bad <- cellphones
+bad$min_max[1] <- "minimum"
+ahpgaussian(bad)
+
+bad <- cellphones
+bad$Xiaomi[1] <- 0   # 1/0 is infinite for a "min" criterion
+ahpgaussian(bad)
+```
+
+Upper case is fine: `"MIN"` and `"Max"` are read as `"min"` and `"max"`.
+
+## 6. Without code: the app
+
+`ahp_app()` opens a Shiny app where you can load an example, upload a CSV
+(comma or semicolon, point or decimal comma) or start from scratch, edit the
+matrix, tick the criteria to minimize and see the weights, ranking and charts
+update instantly. The "R code" tab shows the code that reproduces the result.
+
+```{r, eval = FALSE}
+install.packages(c("shiny", "bslib", "DT"))
+ahp_app()
+ahp_app(warships)
+```
+
+## Reference
+
+dos Santos, M., Costa, I. P. de A., & Gomes, C. F. S. (2021). Multicriteria
+decision-making in the selection of warships: a new approach to the AHP
+method. *International Journal of the Analytic Hierarchy Process*, 13(1).
+<https://doi.org/10.13033/ijahp.v13i1.833>
